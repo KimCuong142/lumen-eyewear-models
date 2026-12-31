@@ -1,139 +1,51 @@
 {
+  "mode": "end2end-eyestrip",
   "models": {
-    "faceParsing": {
-      "file": "resnet18_v2.onnx",
-      "bytes": 53374205,
-      "sha256": "e2be78c67f667d59d2ab4a21071b00954824c4c3b329dd92593afd319dd70a16",
-      "sourceUrl": "https://github.com/yakhyo/face-parsing/releases/download/weights/resnet18_v2.onnx",
-      "licence": "Code MIT (yakhyo/face-parsing). Weights trained on CelebAMask-HQ: non-commercial research only.",
-      "inputs": [
-        {
-          "name": "input",
-          "shape": [
-            "batch_size",
-            3,
-            512,
-            512
-          ],
-          "dtype": "float32"
-        }
-      ],
-      "outputs": [
-        {
-          "name": "output",
-          "shape": [
-            "batch_size",
-            19,
-            512,
-            512
-          ],
-          "dtype": "float32"
-        },
-        {
-          "name": "upsample_bilinear2d_1",
-          "shape": [
-            "batch_size",
-            19,
-            512,
-            512
-          ],
-          "dtype": "float32"
-        },
-        {
-          "name": "upsample_bilinear2d_2",
-          "shape": [
-            "batch_size",
-            19,
-            512,
-            512
-          ],
-          "dtype": "float32"
-        }
-      ],
-      "useOutput": "output",
-      "colorOrder": "RGB",
-      "layout": "NCHW",
-      "scale": "pixel / 255, then (x - mean) / std",
-      "mean": [
-        0.485,
-        0.456,
-        0.406
-      ],
-      "std": [
-        0.229,
-        0.224,
-        0.225
-      ],
-      "classes": [
-        "background",
-        "skin",
-        "l_brow",
-        "r_brow",
-        "l_eye",
-        "r_eye",
-        "eye_g",
-        "l_ear",
-        "r_ear",
-        "ear_r",
-        "nose",
-        "mouth",
-        "u_lip",
-        "l_lip",
-        "neck",
-        "neck_l",
-        "cloth",
-        "hair",
-        "hat"
-      ],
-      "eyeGlassesClassIndex": 6
-    },
-    "inpaint": {
-      "file": "migan_256_ffhq.onnx",
-      "bytes": 24768960,
-      "sha256": "407a4fbb87b89475f9478ade463bd9217379f1059212f1cd8172a4d18c181335",
-      "sourceUrl": "https://huggingface.co/mlx-community/MI-GAN-256-ffhq-fp16 (weights), exported by scripts/export_migan256.py",
-      "licence": "Code MIT (Picsart-AI-Research/MI-GAN). FFHQ weights are not covered by MIT: non-commercial research or evaluation only.",
+    "eyeStrip": {
+      "file": "eyestrip_removal.onnx",
+      "bytes": 6909523,
+      "sha256": "48957244ef0b34b0ddf19a8be3a5fc58ee213d8a4487cd752c0eb98b5d4640b3",
+      "sourceUrl": "trained with training/train.py",
+      "licence": "Weights trained on CelebA / FFHQ and paired sets: non-commercial research or evaluation only.",
       "inputs": [
         {
           "name": "image",
           "shape": [
             1,
             3,
-            256,
+            128,
             256
           ],
-          "dtype": "uint8"
-        },
-        {
-          "name": "mask",
-          "shape": [
-            1,
-            1,
-            256,
-            256
-          ],
-          "dtype": "uint8"
+          "dtype": "float32"
         }
       ],
       "outputs": [
         {
-          "name": "result",
+          "name": "rgb",
           "shape": [
             1,
             3,
-            256,
+            128,
             256
           ],
-          "dtype": "uint8"
+          "dtype": "float32"
+        },
+        {
+          "name": "alpha",
+          "shape": [
+            1,
+            1,
+            128,
+            256
+          ],
+          "dtype": "float32"
         }
       ],
       "colorOrder": "RGB",
       "layout": "NCHW",
-      "scale": "raw 0..255 uint8",
+      "scale": "0..1",
       "mean": null,
-      "std": null,
-      "maskKeepValue": 255,
-      "maskHoleValue": 0
+      "std": null
     }
   }
 }
