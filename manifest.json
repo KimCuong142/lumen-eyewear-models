@@ -3,8 +3,8 @@
   "models": {
     "eyeStrip": {
       "file": "eyestrip_removal.onnx",
-      "bytes": 6909523,
-      "sha256": "48957244ef0b34b0ddf19a8be3a5fc58ee213d8a4487cd752c0eb98b5d4640b3",
+      "bytes": 9891136,
+      "sha256": "24798c6dcbbbf8bc6fea01987f138c78161350f2bb902cdde6dd8c11041fd7d5",
       "sourceUrl": "trained with training/train.py",
       "licence": "Weights trained on CelebA / FFHQ and paired sets: non-commercial research or evaluation only.",
       "inputs": [
